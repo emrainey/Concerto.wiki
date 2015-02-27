@@ -24,8 +24,8 @@ Predefined Macros for Use in Programs Compiled with Concerto:
     __unix__ = A Unix-like Environment
 
 # Languages
-    __cplusplus = C++
-    __STDC__ = C89 or later (not defined on Windows)
+    __cplusplus == 201103L (C++11)
+    __STDC__ == C89 or later (not defined on Windows)
     (__STDC_VERSION__ == 199901L) = C99
 
 # CPU Macros
