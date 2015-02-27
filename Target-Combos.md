@@ -8,7 +8,7 @@ In your top level `Makefile` you just add them to you variable, `TARGET_COMBOS`.
     TARGET_COMBOS+=PC:DARWIN:x86_64:0:debug:CLANG
     include $(CONCERTO_ROOT)/rules.mak
 
-This set will build a debug verison for x86_64 on Linux, and then if the cross compiler is present, an ARM version and lastly the Darwin version. 
+This set will build a debug verison for x86_64 on Linux, and then if the cross compiler is present, an ARM version and lastly the Darwin version. The ARM version here has the cross compiler prefix set too (it ought to be in your path too!).
 
 ## Filter Rules 
 
