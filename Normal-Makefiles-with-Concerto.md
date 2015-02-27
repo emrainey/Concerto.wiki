@@ -32,6 +32,8 @@ For a static library, just supply the core of the target name, the platform nome
     CSOURCES:=mylib.c
     include $(FINALE)
 
+This will build a `libmylib.a` on LINUX and `mylib.lib` on Windows_NT derivatives.
+
 ### Dynamic Shared object
 
     include $(PRELUDE)
@@ -39,6 +41,8 @@ For a static library, just supply the core of the target name, the platform nome
     TARGETTYPE:=dsmo
     CSOURCES:=myobj.c
     include $(FINALE)
+
+This will build `libmyobj.so` on LINUX and `myobj.dll` on Windows_NT derivatives.
 
 ### Depending on other objects in the same project.
 
@@ -61,4 +65,4 @@ Now `mylib` will be built first, then `mybin`. Dynamically shared objects use `S
     SYS_SHARED_LIBS:=foo
     include $(FINALE)
 
-The prefix and the postfix are OS dependant and can be removed.
+The prefix and the postfix are OS dependant and can be removed to ensure OS independent makefiles.
