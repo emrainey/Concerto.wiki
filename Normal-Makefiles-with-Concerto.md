@@ -89,7 +89,7 @@ The entry class (which contains the `main`) must be defined too if you which to 
 
 ## Having more than one target in a `concerto.mak`
 
-In order to define multiple targets in one `concerto.mak` file, you have to redefine the variable `_MODULE`.
+In order to define multiple targets in one `concerto.mak` file, you have to redefine the variable `_MODULE`. `_MODULE` is automatically to the name of the folder munged with some other variables. 
 
     _MODULE:=com.tsp.math
     include $(PRELUDE)
