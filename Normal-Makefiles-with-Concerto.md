@@ -81,6 +81,8 @@ Here another assumption is made, where the folder which contains the `concerto.m
 + `concerto.mak`
 + `com/tsp/utils/Debug.java`
 
+If you want to be specific about where the source files are pulled, use `$(call all-java-files-under,path/)`
+
 The entry class (which contains the `main`) must be defined too if you which to run the jar as an executable.
 
     ENTRY:=com.tsp.utils.Debug
