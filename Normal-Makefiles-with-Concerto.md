@@ -12,10 +12,53 @@ Folders under `source/` will be scanned recursively for `concerto.mak` files.
 
 ## Makefiles for normal targets
 
-### Executable 
+Put a `concerto.mak` file with these declarations in the folder where you want to build something (as a peer to the source code).
+
+### Executable
 
     include $(PRELUDE)
     TARGET:=mybin
     TARGETTYPE:=exe
     CSOURCES:=main.c
     include $(FINALE)
+
+### Static Library
+
+For a static library, just supply the core of the target name, the platform nomenclature of `libxxxx.a` will be automatically appended.
+
+    include $(PRELUDE)
+    TARGET:=mylib
+    TARGETTYPE:=library
+    CSOURCES:=mylib.c
+    include $(FINALE)
+
+### Dynamic Shared object
+
+    include $(PRELUDE)
+    TARGET:=myobj
+    TARGETTYPE:=dsmo
+    CSOURCES:=myobj.c
+    include $(FINALE)
+
+### Depending on other objects in the same project.
+
+When an object depends on another object, like a executable depending on a static library, we just add the library name to the `STATIC_LIBS` variable.
+
+    include $(PRELUDE)
+    TARGET:=mybin
+    TARGETTYPE:=exe
+    CSOURCES:=main.c
+    STATIC_LIBS:=mylib
+    include $(FINALE)
+ 
+Now `mylib` will be built first, then `mybin`. Dynamically shared objects use `SHARED_LIBS`. For libraries outside the build system (which would live in /usr/lib or elsewhere) use `SYS_STATIC_LIBS` or `SYS_SHARED_LIBS`. A system library named `libfoo.so` would be marked as a dependant as this:
+
+    include $(PRELUDE)
+    TARGET:=mybin
+    TARGETTYPE:=exe
+    CSOURCES:=main.c
+    STATIC_LIBS:=mylib
+    SYS_SHARED_LIBS:=foo
+    include $(FINALE)
+
+The prefix and the postfix are OS dependant and can be removed.
