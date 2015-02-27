@@ -79,11 +79,27 @@ The prefix and the postfix are OS dependant and can be removed to ensure OS inde
 Here another assumption is made, where the folder which contains the `concerto.mak` has the java files arranged in their folder hierarchy. 
 
 + `concerto.mak`
-+ `com/`
- + `tsp/`
-  + `utils/`
-   + `Debug.java`
++ `com/tsp/utils/Debug.java`
 
 The entry class (which contains the `main`) must be defined too if you which to run the jar as an executable.
 
     ENTRY:=com.tsp.utils.Debug
+
+## Having more than one target in a `concerto.mak`
+
+In order to define multiple targets in one `concerto.mak` file, you have to redefine the variable `_MODULE`.
+
+    _MODULE:=com.tsp.math
+    include $(PRELUDE)
+    TARGET=com.tsp.math
+    TARGETTYPE=jar
+    JSOURCES:=$(call all-java-files-under,com/tsp/math)
+    ENTRY := com.tsp.math.Test
+    include $(FINALE)
+    _MODULE := com.tsp.utils
+    include $(PRELUDE)
+    TARGET := com.tsp.utils
+    TARGETTYPE := jar
+    JSOURCES := $(call all-java-files-under,com/tsp/utils)
+    ENTRY := com.tsp.utils.Debug
+    include $(FINALE)
