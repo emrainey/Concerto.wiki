@@ -79,7 +79,11 @@ The prefix and the postfix are OS dependant and can be removed to ensure OS inde
 Here another assumption is made, where the folder which contains the `concerto.mak` has the java files arranged in their folder hierarchy. 
 
 + `concerto.mak`
-+ com/
- + tsp/
-  + utils/
-   + Debug.java
++ `com/`
+ + `tsp/`
+  + `utils/`
+   + `Debug.java`
+
+The entry class (which contains the `main`) must be defined too if you which to run the jar as an executable.
+
+    ENTRY:=com.tsp.utils.Debug
