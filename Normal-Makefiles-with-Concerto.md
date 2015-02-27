@@ -80,6 +80,6 @@ Here another assumption is made, where the folder which contains the `concerto.m
 
 + `concerto.mak`
 + com/
-++ tsp/
-+++ utils/
-++++ Debug.java
+ + tsp/
+  + utils/
+   + Debug.java
