@@ -66,3 +66,20 @@ Now `mylib` will be built first, then `mybin`. Dynamically shared objects use `S
     include $(FINALE)
 
 The prefix and the postfix are OS dependant and can be removed to ensure OS independent makefiles.
+
+### Java Jar
+
+    include $(PRELUDE)
+    TARGET:=JarName
+    TARGETTYPE:=jar
+    JSOURCES:=$(call all-java-files)
+    JAVA_LIBS:=rxtxcomm
+    include $(FINALE)
+
+Here another assumption is made, where the folder which contains the `concerto.mak` has the java files arranged in their folder hierarchy. 
+
++ `concerto.mak`
++ com/
+++ tsp/
++++ utils/
+++++ Debug.java
