@@ -1,3 +1,3 @@
 Welcome to the Concerto wiki!
 
-[Normal Makefiles with Concerto]
+This is a brief overview of how to use Concerto. See the pages to the right. 
