@@ -4,7 +4,7 @@ A normal top-level makefile for a project will normally be very simple.
 
 That's it. The default assumptions about how your projects are structured are as follows:
 
-* <project>
+* &gt;project&lt;
 * * /source
 * */include
 
