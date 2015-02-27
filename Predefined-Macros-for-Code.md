@@ -1,6 +1,14 @@
 
 Predefined Macros for Use in Programs Compiled with Concerto:
 
+# Concerto Generated Macros
+
+    TARGET_BUILD (1 = release, 2 = debug, 3 = profiling)
+    TARGET_PLATFORM will be assigned (PC, DEVBOARD)
+    TARGET_OS will resolve to one of (LINUX, DARWIN, Windows_NT, CYGWIN, WIN32)
+    TARGET_CPU will resolve to the model/arch of the CPU (armv7)
+    TARGET_CPU_FAMILY will resolve to (ARM, X86)
+
 # Compiler Macros
     __GNUC__ = Gnu C Compiler
     __clang__ = Clang Compiler (will have __GNUC__ defined too)
